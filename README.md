@@ -7,15 +7,29 @@ See the [Module 2 Integration Task Guide](https://levelup-applied-ai.github.io/a
 
 ---
 
-## Quick Reference
+## What the model predicts 
 
-**File to complete:** `train.py`
+- The model predicts house price in JOD (price_jod).
+- It uses 5 input features:
+  - area_sqm (size of the house)
+  - bedrooms
+  - floor
+  - age_years
+  - distance_to_center_km
 
-**Install PyTorch before running:**
-```bash
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-```
+## Training configuration 
 
-**Branch:** `integration-2/pytorch`
+- Epochs: 100
+- Learning rate: 0.01
+- Optimizer: Adam
+- Loss function: MSELoss (Mean Squared Error)
 
-**Submit:** PR URL → TalentLMS Unit 8 text field
+## Training outcome 
+
+The loss decreased.
+It started around 1,950,656,128 and ended around 1,943,618,176.
+
+## One behavioral observation 
+
+- The loss decreased very slowly and stayed very high.
+- Also, the predictions are extremely small (around 60–120) compared to actual prices (30,000–80,000+ JOD), which shows the model is not learning the correct scale of prices.
