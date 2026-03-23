@@ -13,6 +13,8 @@ import pandas as pd
 import numpy as np
 import torch
 import torch.nn as nn
+from utils import save_csv
+
 
 Housing_data = "data/housing.csv"
 
@@ -23,13 +25,10 @@ class HousingModel(nn.Module):
 
     Architecture: Linear(5, 32) -> ReLU -> Linear(32, 1)
     """
-
     def __init__(self):
-        """Define the model layers."""
         super().__init__()
-        # TODO: Define three layers as attributes:
-        self.layer1 = nn.Linear(5, 32)   
-        self.relu   = nn.ReLU()          
+        self.layer1 = nn.Linear(5, 32)
+        self.relu   = nn.ReLU()
         self.layer2 = nn.Linear(32, 1)
 
     def forward(self, x):
@@ -102,8 +101,7 @@ def main():
         'predicted': predictions_np
     })
 
-    results_df.to_csv('predictions.csv', index=False)
-    print("Saved predictions.csv")
+    save_csv(results_df, "predictions.csv")
 
 
 

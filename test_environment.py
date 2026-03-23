@@ -6,9 +6,11 @@ def check_environment():
         import pandas
         import pytest
         import numpy
+        import matplotlib
         print(f"pandas: {pandas.__version__}")
         print(f"pytest: {pytest.__version__}")
         print(f"numpy: {numpy.__version__}")
+        print(f"matplotlib: {matplotlib.__version__}")   
         print("Environment OK")
     except ImportError as e:
         print(f"ImportError: {e}", file=sys.stderr)

@@ -19,17 +19,39 @@ See the [Module 2 Integration Task Guide](https://levelup-applied-ai.github.io/a
 
 ## Training configuration 
 
-- Epochs: 100
-- Learning rate: 0.01
+- Epochs: 500–1000
+- Learning rate: 0.001–0.01
 - Optimizer: Adam
 - Loss function: MSELoss (Mean Squared Error)
+- Target: Test MAE < 10,000 JOD
 
 ## Training outcome 
 
-The loss decreased.
-It started around 1,950,656,128 and ended around 1,943,618,176.
+- Best configuration:
+  - Learning rate = 0.001
+  - Hidden size = 256
+  - Epochs = 1000
+  - Train loss = 1.62e-11
+  - Test loss = 0.206
+  - Test MAE = 4,407 JOD
+  - Test R² = 0.73
+  - Training time ≈ 3.8 s
+- Increasing hidden size and epochs consistently improved MAE and R².
+- MAE is now well below the target of 10,000 JOD, showing the model is predicting apartment prices with
+  useful accuracy.
 
-## One behavioral observation 
+## Observations
 
-- The loss decreased very slowly and stayed very high.
-- Also, the predictions are extremely small (around 60–120) compared to actual prices (30,000–80,000+ JOD), which shows the model is not learning the correct scale of prices.
+- Normalizing features and rescaling predictions were critical to achieving realistic price outputs.
+- Larger hidden sizes (256 neurons) and more epochs (1000) helped the model converge effectively.
+- Even with small learning rates (0.001), the model learns well with proper normalization.
+- Further improvement could involve:
+  - Adding more hidden layers or neurons
+  - Experimenting with advanced optimizers
+  - Feature engineering (log-transforming prices, creating interaction features)
+
+## Key Learning
+
+- Scaling matters: Without normalization and rescaling, predictions were previously orders of magnitude off.
+- Systematic grid search works: Exploring learning rates, hidden sizes, and epochs reveals clear patterns.
+- MAE < 10,000 achieved: Now the model is accurate enough to support apartment pricing decisions.
